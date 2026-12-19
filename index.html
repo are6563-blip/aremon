@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Abdur Rouf Emon — Mathematician</title>
+<meta name="description" content="Md Abdur Rouf Emon — Mathematics Lecturer and researcher in discrete dynamical systems, bifurcation theory and mathematical ecology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#10172b; --card:#141c33; --line:#232d4d;
+    --text:#e7ebf5; --muted:#9aa4c0; --accent:#f5b94a; --accent2:#5ed3c4; --accent3:#8d7bff;
+    --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;font-size:16px;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:var(--bg)}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+      padding:18px 6vw;transition:.3s;backdrop-filter:blur(0)}
+  nav.scrolled{background:rgba(11,16,32,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 6vw}
+  .logo{font-family:var(--serif);font-size:1.35rem;font-weight:700;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:28px;font-size:.9rem;color:var(--muted)}
+  .links a{position:relative;transition:color .2s}
+  .links a:hover{color:var(--text)}
+  .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1.5px;background:var(--accent);transition:width .25s}
+  .links a:hover::after{width:100%}
+  .burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+
+  /* HERO */
+  header{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 6vw 80px;overflow:hidden}
+  #bif{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+  header::after{content:"";position:absolute;inset:0;background:
+     radial-gradient(ellipse at 20% 50%,rgba(11,16,32,.92) 0%,rgba(11,16,32,.55) 45%,rgba(11,16,32,.15) 100%);pointer-events:none}
+  .hero{position:relative;z-index:2;max-width:760px}
+  .eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,6.5vw,5.2rem);line-height:1.05;letter-spacing:-1px}
+  h1 em{font-style:italic;color:var(--accent);font-weight:400}
+  .tagline{margin-top:24px;font-size:1.12rem;color:var(--muted);max-width:600px}
+  .tagline b{color:var(--text);font-weight:500}
+  .cta{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px}
+  .btn{padding:13px 26px;border-radius:999px;font-size:.92rem;font-weight:500;transition:.25s;display:inline-flex;align-items:center;gap:8px}
+  .btn.primary{background:var(--accent);color:#1a1300}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(245,185,74,.6)}
+  .btn.ghost{border:1px solid var(--line);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--accent2);color:var(--accent2)}
+  .hint{position:absolute;bottom:26px;right:6vw;z-index:2;font-family:var(--mono);font-size:.72rem;color:var(--muted);text-align:right}
+  .scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;width:22px;height:36px;border:1.5px solid var(--muted);border-radius:12px}
+  .scroll::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;background:var(--accent);border-radius:2px;transform:translateX(-50%);animation:sc 1.8s infinite}
+  @keyframes sc{0%{opacity:1;top:7px}100%{opacity:0;top:20px}}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+  .stat{padding:34px 20px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat .n{font-family:var(--serif);font-size:2.6rem;color:var(--accent);line-height:1}
+  .stat .l{font-size:.82rem;color:var(--muted);margin-top:8px;letter-spacing:.5px}
+
+  /* SECTIONS */
+  section{padding:110px 6vw;max-width:1240px;margin:0 auto}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:54px}
+  .sec-num{font-family:var(--mono);color:var(--accent2);font-size:.85rem}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4vw,2.9rem);letter-spacing:-.5px}
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start}
+  .about p{color:var(--muted);font-size:1.05rem;margin-bottom:18px}
+  .about p b{color:var(--text);font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:.88rem;background:var(--card);transition:.25s}
+  .chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .about h3{font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;font-weight:400}
+  .focus{margin-top:34px;padding:24px;border-radius:16px;background:linear-gradient(135deg,rgba(94,211,196,.08),rgba(141,123,255,.08));border:1px solid var(--line)}
+  .focus ul{list-style:none}
+  .focus li{padding:8px 0 8px 22px;position:relative;color:var(--text);font-size:.95rem}
+  .focus li::before{content:"→";position:absolute;left:0;color:var(--accent2)}
+
+  /* AVATAR */
+  .avatar{position:relative;width:100%;max-width:210px;aspect-ratio:4/5;border-radius:20px;overflow:hidden;margin-bottom:34px;
+          background:linear-gradient(160deg,rgba(245,185,74,.25),rgba(141,123,255,.25));padding:3px}
+  .avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:17px;display:block}
+  .avatar::after{content:"";position:absolute;inset:-40% -40% auto auto;width:70%;height:70%;background:radial-gradient(circle,rgba(94,211,196,.35),transparent 65%);pointer-events:none}
+  .avatar .ph-empty{display:none}
+  .avatar.empty{background:var(--card);border:1.5px dashed var(--line);padding:0}
+  .avatar.empty .ph-empty{display:grid;place-content:center;text-align:center;height:100%;color:var(--muted);font:.8rem var(--mono)}
+  .avatar.empty .ph-empty span{font-size:2rem;color:var(--accent3);margin-bottom:8px}
+  .avatar.empty .ph-empty b{color:var(--accent)}
+  @media (max-width:900px){.avatar{margin:0 auto 30px}}
+
+  /* PUBLICATIONS */
+  .pubs{display:grid;gap:18px}
+  .pub{display:grid;grid-template-columns:110px 1fr;gap:26px;padding:28px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:.3s;position:relative;overflow:hidden}
+  .pub::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tag,var(--accent));transform:scaleY(0);transform-origin:top;transition:.35s}
+  .pub:hover{transform:translateX(6px);border-color:#2f3b63}
+  .pub:hover::before{transform:scaleY(1)}
+  .pub .yr{font-family:var(--serif);font-size:1.7rem;color:var(--muted)}
+  .badge{display:inline-block;font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:6px;margin-bottom:10px;letter-spacing:.5px;text-transform:uppercase}
+  .b-review{background:rgba(245,185,74,.14);color:var(--accent)}
+  .b-conf{background:rgba(94,211,196,.14);color:var(--accent2)}
+  .b-acc{background:rgba(141,123,255,.16);color:#b3a8ff}
+  .pub h4{font-family:var(--serif);font-weight:500;font-size:1.22rem;line-height:1.35;margin-bottom:8px}
+  .pub .au{font-size:.9rem;color:var(--muted)}
+  .pub .au b{color:var(--text);font-weight:500}
+  .pub .ve{font-size:.88rem;color:var(--muted);margin-top:6px;font-style:italic}
+
+  /* TIMELINE */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+  .tl{position:relative;padding-left:30px}
+  .tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--accent),var(--accent3),transparent)}
+  .ti{position:relative;margin-bottom:42px}
+  .ti::before{content:"";position:absolute;left:-30px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .ti.now::before{background:var(--accent);box-shadow:0 0 0 6px rgba(245,185,74,.18);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 11px rgba(245,185,74,0)}}
+  .ti .date{font-family:var(--mono);font-size:.78rem;color:var(--accent2)}
+  .ti h4{font-family:var(--serif);font-size:1.25rem;font-weight:500;margin:6px 0 2px}
+  .ti .org{color:var(--text);font-size:.95rem}
+  .ti .sub{color:var(--muted);font-size:.88rem}
+  .ti .courses{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+  .ti .courses span{font-size:.76rem;padding:4px 10px;border-radius:6px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+  .gpa{display:inline-flex;align-items:baseline;gap:6px;margin-top:10px;padding:6px 14px;border-radius:8px;background:rgba(245,185,74,.1)}
+  .gpa b{font-family:var(--serif);font-size:1.3rem;color:var(--accent);font-weight:500}
+  .gpa small{color:var(--muted);font-size:.8rem}
+  .ti p{color:var(--muted);font-size:.9rem;margin-top:8px}
+  .vp{display:inline-block;margin-top:10px;font-size:.82rem;color:var(--accent);border-bottom:1px solid transparent;transition:.2s}
+  .vp:hover{border-color:var(--accent)}
+
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .sk{padding:28px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:.3s}
+  .sk:hover{border-color:var(--accent3);transform:translateY(-4px)}
+  .sk .ic{font-family:var(--serif);font-size:2rem;color:var(--accent3);margin-bottom:12px;font-style:italic}
+  .sk h4{font-size:1rem;font-weight:600;margin-bottom:12px}
+  .sk p{color:var(--muted);font-size:.9rem}
+  .ielts{display:flex;gap:16px;margin-top:12px;flex-wrap:wrap}
+  .ielts div{text-align:center}
+  .ielts b{display:block;font-family:var(--serif);font-size:1.4rem;color:var(--accent2);font-weight:500}
+  .ielts small{font-size:.7rem;color:var(--muted)}
+
+  /* AWARDS */
+  .awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .aw{padding:26px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card),var(--bg2));position:relative}
+  .aw .yr{position:absolute;top:22px;right:22px;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+  .aw .star{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(245,185,74,.12);color:var(--accent);font-size:1.1rem;margin-bottom:16px}
+  .aw h4{font-family:var(--serif);font-weight:500;font-size:1.12rem;margin-bottom:6px;padding-right:40px}
+  .aw p{color:var(--muted);font-size:.88rem}
+
+  .list{list-style:none}
+  .list li{padding:16px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px;color:var(--muted);font-size:.94rem}
+  .list li b{color:var(--text);font-weight:500}
+  .list li::before{content:"◆";color:var(--accent3);font-size:.6rem;margin-top:7px}
+
+
+  /* EVENTS */
+  .ev{border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;margin-bottom:28px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .ev-top{padding:32px 32px 24px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}
+  .ev-date{width:84px;text-align:center;padding:14px 8px;border-radius:14px;background:linear-gradient(160deg,rgba(245,185,74,.18),rgba(141,123,255,.12));border:1px solid var(--line)}
+  .ev-date b{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:500;color:var(--accent);line-height:1}
+  .ev-date small{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:1px}
+  .ev h4{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.3;margin:8px 0 6px}
+  .ev .meta{color:var(--muted);font-size:.9rem}
+  .ev .meta b{color:var(--text);font-weight:500}
+  .ev .desc{color:var(--muted);font-size:.95rem;margin-top:12px}
+  .role{display:inline-block;font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:6px;background:rgba(245,185,74,.16);color:var(--accent);letter-spacing:.5px;text-transform:uppercase}
+  .gal{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;align-self:stretch;align-content:center}
+  .gal .ph:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:16/9}
+  .gal .ph{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--bg2)}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .gal .ph:hover img{transform:scale(1.06)}
+  .gal .empty{cursor:default;display:grid;place-items:center;text-align:center;border:1.5px dashed var(--line);color:var(--muted);font-size:.78rem;padding:14px;font-family:var(--mono)}
+  .gal .empty span{display:block;font-size:1.6rem;margin-bottom:6px;color:var(--accent3)}
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(5,8,18,.94);display:none;align-items:center;justify-content:center;padding:4vw}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:86vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text);width:46px;height:46px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+  .lb .x{top:22px;right:22px}.lb .pv{left:22px;top:50%}.lb .nx{right:22px;top:50%}
+  .lb .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:var(--muted);font-family:var(--mono);font-size:.8rem}
+  @media (max-width:900px){.ev-top{grid-template-columns:1fr;padding:24px}.ev-date{width:auto;display:inline-flex;gap:10px;align-items:baseline;justify-self:start;padding:8px 14px}}
+
+
+  /* CERTIFICATES */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+  .filters button{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:9px 18px;border-radius:999px;font:500 .86rem var(--sans);cursor:pointer;transition:.2s}
+  .filters button:hover{color:var(--text)}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#1a1300}
+  .certs{display:grid;grid-template-columns:1fr;gap:20px;max-width:920px;margin:0 auto}
+  .cert{border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden;cursor:zoom-in;transition:.3s;display:grid;grid-template-columns:48% 1fr;align-items:center;gap:26px;padding:18px}
+  .cert:hover{transform:translateY(-5px);border-color:#34406b;box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
+  .cert.hide{display:none}
+  .cert .thumb{background:transparent;display:grid;place-items:center;overflow:hidden;border-radius:10px}
+  .cert .thumb img{width:100%;max-height:340px;object-fit:contain;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .5s}
+  .cert:hover .thumb img{transform:scale(1.04)}
+  .cert .info{padding:6px 8px 6px 0;display:flex;flex-direction:column;justify-content:center}
+  .cert .info .open{margin-top:12px;font-size:.8rem;color:var(--accent)}
+  .cert .k{font-size:.9rem;color:var(--muted)}
+  .cert h4{font-family:var(--serif);font-weight:600;font-size:1.3rem;line-height:1.35;margin:8px 0 12px}
+  .cert p{color:#c3c9db;font-size:.97rem;line-height:1.7}
+
+  /* LEADERSHIP */
+  .lead .thumb{position:relative;aspect-ratio:4/3}
+  .lead .thumb img{width:100%;height:100%;max-height:none;object-fit:cover}
+  .lead .more{position:absolute;right:10px;bottom:10px;background:rgba(11,16,32,.85);color:var(--text);font:500 .75rem var(--mono);padding:5px 10px;border-radius:8px;border:1px solid var(--line)}
+  .lead .tag{display:inline-block;align-self:flex-start;font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:6px;background:rgba(94,211,196,.14);color:var(--accent2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}
+  .ev .gal .ph img{object-position:center 30%}
+
+  /* CONTACT */
+  .contact{text-align:center;padding:120px 6vw;background:radial-gradient(ellipse at center,rgba(141,123,255,.12),transparent 65%);max-width:none}
+  .contact h2{font-size:clamp(2.2rem,5vw,3.8rem)}
+  .contact h2 em{color:var(--accent);font-style:italic}
+  .contact p{color:var(--muted);margin:18px auto 40px;max-width:520px}
+  .socials{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+  .socials a{display:flex;align-items:center;gap:10px;padding:14px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:.25s;font-size:.92rem}
+  .socials a:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .socials svg{width:18px;height:18px;fill:currentColor}
+  footer{text-align:center;padding:30px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;font-family:var(--mono)}
+
+  /* REVEAL */
+  .rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .about,.two{grid-template-columns:1fr;gap:40px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .pub{grid-template-columns:1fr;gap:6px}
+    .links{position:fixed;top:0;right:-100%;height:100vh;width:72%;flex-direction:column;justify-content:center;padding:40px;background:var(--bg2);font-size:1.15rem;transition:right .35s;border-left:1px solid var(--line)}
+    .links.open{right:0}
+    .burger{display:block;z-index:60}
+    .hint{display:none}
+    section{padding:80px 6vw}
+  }
+  @media (max-width:900px){.ev,.certs{grid-template-columns:1fr}}
+  @media (max-width:700px){.cert{grid-template-columns:1fr;gap:16px}.cert .info{padding:0 4px 4px}}
+  /* PAGES */
+  [data-page]{display:none}
+  [data-page].show{display:block}
+  .stats[data-page].show{display:grid}
+  header[data-page].show{display:flex}
+  section[data-page]:not(#about):not(.explore){min-height:calc(100vh - 80px);padding-top:140px}
+  .page-in{animation:pin .5s ease both}
+  @keyframes pin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .links a.active{color:var(--text)}
+  .links a.active::after{width:100%}
+  .explore{padding-top:20px}
+  .ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .ex{display:flex;flex-direction:column;gap:4px;padding:26px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:.3s}
+  .ex:hover{border-color:var(--accent);transform:translateY(-4px)}
+  .ex-i{font-family:var(--serif);font-size:1.8rem;color:var(--accent);margin-bottom:8px}
+  .ex b{font-weight:600;font-size:1.05rem}
+  .ex small{color:var(--muted);font-size:.86rem}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#home" class="logo">M.A.R. Emon<span>.</span></a>
+  <div class="links" id="links">
+    <a href="#home">Home</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#awards">Awards</a>
+    <a href="#events">Events</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</nav>
+
+<header data-page="home">
+  <canvas id="bif"></canvas>
+  <div class="hero">
+    <div class="eyebrow">Mathematician · Educator · Researcher</div>
+    <h1>Md Abdur Rouf <em>Emon</em></h1>
+    <p class="tagline">Mathematics Lecturer at <b>European University of Bangladesh</b>, studying how simple
+      iterative rules give rise to <b>stability, bifurcation and chaos</b>, with applications in
+      <b>mathematical ecology</b> and predator–prey systems.</p>
+    <div class="cta">
+      <a href="#publications" class="btn primary">View Research →</a>
+      <a href="mailto:mar.emon.ju@gmail.com" class="btn ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="hint">Bifurcation diagram of x<sub>n+1</sub> = r·x<sub>n</sub>(1 − x<sub>n</sub>)<br>move your cursor · r ∈ [2.8, 4]</div>
+  <div class="scroll"></div>
+</header>
+
+<div class="stats" data-page="home">
+  <div class="stat rv"><div class="n" data-count="4">0</div><div class="l">Papers & Presentations</div></div>
+  <div class="stat rv"><div class="n" data-count="4">0</div><div class="l">Universities Taught</div></div>
+  <div class="stat rv"><div class="n" data-count="3.95" data-dec="2">0</div><div class="l">M.S. GPA / 4.00</div></div>
+  <div class="stat rv"><div class="n" data-count="5">0</div><div class="l">Honors & Awards</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" data-page="home">
+  <div class="sec-head rv"><span class="sec-num">01</span><h2>About</h2><span class="rule"></span></div>
+  <div class="about">
+    <div class="rv">
+      <p>I completed my M.S. in Mathematics at Jahangirnagar University, Bangladesh, with a GPA of 3.95/4.00. My research interests lie in discrete-time dynamical systems, particularly population dynamics, stability analysis, and the role of harvesting strategies in ecological sustainability. I am interested in using mathematical models to understand the long-term behaviour of biological systems.</p>
+      <p>My M.S. work on density-dependent discrete predator–prey models was supported by the
+        <b>National Science and Technology (NST) Fellowship</b> and presented at the 3rd National Mathematics
+        Conference at BUET. I currently teach mathematics to engineering and science undergraduates.</p>
+      <div class="focus">
+        <h3>Current research threads</h3>
+        <ul>
+          <li>Stability & bifurcation in discrete predator–prey models</li>
+          <li>Proportional harvesting and maximum sustainable yield</li>
+          <li>Metaheuristic optimization for inventory under carbon regulation</li>
+          <li>Efficient basic feasible solutions for transportation problems</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="avatar" id="avatar">
+        <img src="profile.jpg" alt="Md Abdur Rouf Emon"
+             onerror="this.parentElement.classList.add('empty');this.remove()">
+        <div class="ph-empty"><span>＋</span>Upload your photo as<br><b>profile.jpg</b></div>
+      </div>
+      <h3>Research interests</h3>
+      <div class="chips">
+        <span class="chip">Mathematical Modeling</span>
+        <span class="chip">Numerical Analysis</span>
+        <span class="chip">Discrete Dynamical Systems</span>
+        <span class="chip">Bifurcation Theory</span>
+        <span class="chip">Mathematical Ecology</span>
+        <span class="chip">Nonlinear PDEs</span>
+        <span class="chip">Computational PDEs</span>
+        <span class="chip">Computational Fluid Dynamics</span>
+        <span class="chip">Scientific Computing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOME QUICK LINKS -->
+<section class="explore" data-page="home">
+  <div class="sec-head rv"><span class="sec-num">→</span><h2>Explore</h2><span class="rule"></span></div>
+  <div class="ex-grid">
+    <a href="#publications" class="ex rv"><span class="ex-i">∑</span><b>Publications</b><small>Papers & conference talks</small></a>
+    <a href="#experience" class="ex rv"><span class="ex-i">∫</span><b>Experience</b><small>Teaching & education</small></a>
+    <a href="#events" class="ex rv"><span class="ex-i">◎</span><b>Events</b><small>Talks, seminars & workshops</small></a>
+    <a href="#leadership" class="ex rv"><span class="ex-i">✦</span><b>Leadership</b><small>Community & volunteer work</small></a>
+    <a href="#certificates" class="ex rv"><span class="ex-i">★</span><b>Certificates</b><small>Awards & recognitions</small></a>
+    <a href="#contact" class="ex rv"><span class="ex-i">@</span><b>Contact</b><small>Let's collaborate</small></a>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications" data-page="publications">
+  <div class="sec-head rv"><span class="sec-num">02</span><h2>Publications & Conferences</h2><span class="rule"></span></div>
+  <div class="pubs">
+    <article class="pub rv" style="--tag:var(--accent)">
+      <div class="yr">Now</div>
+      <div>
+        <span class="badge b-review">Under Review</span>
+        <h4>Stability, Bifurcation and Maximum Sustainable Yield in a Discrete-Time Predator–Prey Model with Proportional Prey Harvesting</h4>
+        <div class="au"><b>M. A. Rouf Emon</b>, Sarna Sarker, Jahidul Islam, M. Humayun Kabir</div>
+        <div class="ve">Computational Mathematics and Modeling</div>
+      </div>
+    </article>
+    <article class="pub rv" style="--tag:var(--accent3)">
+      <div class="yr">2025</div>
+      <div>
+        <span class="badge b-acc">Abstract Accepted</span>
+        <h4>Optimizing Retailer Inventory with Uncertain Interval Parameters Using Metaheuristic Approaches under Carbon Emission Regulations</h4>
+        <div class="au">Jahidul Islam, <b>M. A. Rouf Emon</b>, Ananna Saha, Tawhid Dewan</div>
+        <div class="ve">ICEBTM, Independent University, Bangladesh (IUB), November 2025</div>
+      </div>
+    </article>
+    <article class="pub rv" style="--tag:var(--accent2)">
+      <div class="yr">2025</div>
+      <div>
+        <span class="badge b-conf">Oral Presentation</span>
+        <h4>Numerical Investigations of Density-Dependent Discrete Predator–Prey Model</h4>
+        <div class="au"><b>M. A. Rouf Emon</b>, M. Humayun Kabir</div>
+        <div class="ve">3rd National Mathematics Conference (NMC-2024), BUET. Organized by AF Mujibur Rahman Foundation & Bangladesh Mathematical Society. PP-76, CP-031, February 2025</div>
+      </div>
+    </article>
+    <article class="pub rv" style="--tag:var(--accent2)">
+      <div class="yr">2024</div>
+      <div>
+        <span class="badge b-conf">Conference</span>
+        <h4>Numerical Investigations of Density-Dependent Discrete Predator–Prey Model</h4>
+        <div class="au"><b>M. A. Rouf Emon</b>, M. Humayun Kabir</div>
+        <div class="ve">International Workshop on Advances in Mathematical Modeling and Analysis (IWAMMA-2024), Jahangirnagar University, PP-008, December 2024</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- EXPERIENCE & EDUCATION -->
+<section id="experience" data-page="experience">
+  <div class="sec-head rv"><span class="sec-num">03</span><h2>Teaching & Education</h2><span class="rule"></span></div>
+  <div class="two">
+    <div class="tl">
+      <div class="ti now rv">
+        <div class="date">NOV 2025 — PRESENT</div>
+        <h4>Mathematics Lecturer</h4>
+        <div class="org">European University of Bangladesh</div>
+        <div class="sub">Department of Mathematics · Gabtoli, Dhaka</div>
+        <a href="https://eub.edu.bd/faculty/faculty-members/Thjk4AWohtpOJPex2edvUeita" target="_blank" rel="noopener" class="vp">View Faculty Profile ↗</a>
+        <div class="courses">
+          <span>Differential & Integral Calculus</span><span>Linear Algebra & Matrices</span>
+          <span>Differential Equations & Statistics</span><span>Applied Mathematics for Engineers</span>
+          <span>Coordinate Geometry & Vector Analysis</span><span>ODE & PDE</span>
+          <span>Complex Variables & Laplace Transforms</span><span>Numerical Methods & Fourier Analysis</span>
+        </div>
+        <p>Implements Outcome-Based Education (OBE) frameworks and designs examinations, quizzes and assignments.</p>
+      </div>
+      <div class="ti now rv">
+        <div class="date">JUL 2026 — PRESENT</div>
+        <h4>Mathematics Adjunct Faculty</h4>
+        <div class="org">Shyamoli Engineering College</div>
+        <div class="sub">Dept. of EEE & CSE · Affiliated with University of Dhaka</div>
+        <div class="courses"><span>Multivariable Calculus & Geometry</span><span>Differential Equations & Complex Variables</span></div>
+      </div>
+      <div class="ti rv">
+        <div class="date">MAY 2025 — AUG 2025</div>
+        <h4>Mathematics Lecturer (Contractual)</h4>
+        <div class="org">Daffodil International University</div>
+        <div class="sub">Department of BBA · Savar, Dhaka</div>
+        <div class="courses"><span>Differential & Integral Calculus</span><span>Statistics for Decision Making</span><span>Statistics (Python Lab)</span></div>
+      </div>
+      <div class="ti rv">
+        <div class="date">MAR 2025 — JUN 2025</div>
+        <h4>Mathematics Lecturer (Adjunct)</h4>
+        <div class="org">Southeast University</div>
+        <div class="sub">Department of CSE · Tejgaon, Dhaka</div>
+        <div class="courses"><span>Differential & Integral Calculus</span><span>Linear Algebra & Matrices</span></div>
+      </div>
+    </div>
+
+    <div class="tl">
+      <div class="ti rv">
+        <div class="date">2021 — 2022</div>
+        <h4>Master of Science in Mathematics</h4>
+        <div class="org">Jahangirnagar University</div>
+        <div class="gpa"><b>3.95</b><small>/ 4.00 GPA</small></div>
+        <p><b style="color:var(--text);font-weight:500">Project:</b> Numerical Investigations of Density-Dependent Discrete Predator–Prey Model (NST Fellowship).</p>
+        <div class="courses"><span>Numerical Methods for PDEs</span><span>Mathematical Ecology</span><span>Mathematical Physiology</span><span>Computational Fluid Dynamics</span><span>Operations Management</span></div>
+      </div>
+      <div class="ti rv">
+        <div class="date">2018 — 2021</div>
+        <h4>Bachelor of Science in Mathematics</h4>
+        <div class="org">Jahangirnagar University</div>
+        <div class="gpa"><b>3.49</b><small>/ 4.00 CGPA</small></div>
+        <div class="courses"><span>Calculus I & II</span><span>ODE & PDE</span><span>Linear Algebra</span><span>Real Analysis</span><span>Functional Analysis</span><span>Numerical Methods</span><span>Classical Mechanics</span></div>
+      </div>
+      <div class="ti rv">
+        <div class="date">WORKSHOPS & TRAINING</div>
+        <ul class="list" style="margin-top:8px">
+          <li><span><b>Advances in Mathematical Modeling & Analysis</b> — International Workshop, Dept. of Mathematics, JU (Dec 2024)</span></li>
+          <li><span><b>Workshop on Mathematical Biology</b> — Bangladesh Mathematical Society (2023)</span></li>
+          <li><span><b>Scientific Paper Writing & Publication</b> — International Seminar, JU Science Club</span></li>
+          <li><span><b>Satellite Remote Sensing for Investigative Reporting</b> — Institute of Remote Sensing & GIS, JU (Mar 2020)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" data-page="skills">
+  <div class="sec-head rv"><span class="sec-num">04</span><h2>Technical Skills</h2><span class="rule"></span></div>
+  <div class="skills">
+    <div class="sk rv"><div class="ic">λ</div><h4>Programming</h4><p>Python · FORTRAN · C · C++</p></div>
+    <div class="sk rv"><div class="ic">∫</div><h4>Software & Tools</h4><p>MATLAB · Maple · LaTeX</p></div>
+    <div class="sk rv"><div class="ic">G</div><h4>Data Structures</h4><p>Arrays, Linked Lists, Stacks, Queues, Trees, Heaps, Hash Tables, Graphs</p></div>
+    <div class="sk rv"><div class="ic">Σ</div><h4>IELTS Academic · 6.5</h4>
+      <div class="ielts">
+        <div><b>7.0</b><small>Listening</small></div><div><b>6.5</b><small>Reading</small></div>
+        <div><b>6.0</b><small>Writing</small></div><div><b>6.0</b><small>Speaking</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards" data-page="awards">
+  <div class="sec-head rv"><span class="sec-num">05</span><h2>Honors & Awards</h2><span class="rule"></span></div>
+  <div class="awards">
+    <div class="aw rv"><span class="yr">2022</span><div class="star">★</div><h4>NST Fellowship</h4><p>Ministry of Science and Technology, Bangladesh, for M.S. research.</p></div>
+    <div class="aw rv"><span class="yr">B.Sc.</span><div class="star">★</div><h4>JU Merit Scholarship</h4><p>Awarded for academic excellence in the B.Sc. program, Jahangirnagar University.</p></div>
+    <div class="aw rv"><span class="yr">2025</span><div class="star">◎</div><h4>Oral Presenter</h4><p>3rd National Mathematics Conference 2024, BUET (6–7 Feb 2025).</p></div>
+    <div class="aw rv"><span class="yr">2024</span><div class="star">5th</div><h4>National STEAM Olympiad</h4><p>Finalist (5th position) in Mathematics, Bangladesh.</p></div>
+    <div class="aw rv"><span class="yr">2023</span><div class="star">✦</div><h4>IAAC Pre-Finalist</h4><p>International Astronomy and Astrophysics Competition.</p></div>
+  </div>
+
+
+</section>
+
+<!-- EVENTS -->
+<section id="events" data-page="events">
+  <div class="sec-head rv"><span class="sec-num">06</span><h2>Talks & Events</h2><span class="rule"></span></div>
+  <div id="eventList"></div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership" data-page="leadership">
+  <div class="sec-head rv"><span class="sec-num">07</span><h2>Leadership & Community</h2><span class="rule"></span></div>
+  <div class="certs" id="leadGrid"></div>
+  <ul class="list rv" style="max-width:920px;margin:36px auto 0">
+    <li><span><b>Member</b> — Jahangirnagar University Science Club (2019–2022)</span></li>
+    <li><span><b>Member, Sponsorship & Advertising Committee</b> — 5th Reunion 2021, Dept. of Mathematics, JU</span></li>
+  </ul>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates" data-page="certificates">
+  <div class="sec-head rv"><span class="sec-num">08</span><h2>Certificates</h2><span class="rule"></span></div>
+  <div class="filters rv" id="certFilters">
+    <button class="on" data-f="all">All</button>
+    <button data-f="research">Research & Conferences</button>
+    <button data-f="award">Competitions</button>
+    <button data-f="training">Workshops & Training</button>
+  </div>
+  <div class="certs" id="certGrid"></div>
+</section>
+
+<div class="lb" id="lb">
+  <button class="x" aria-label="Close">✕</button>
+  <button class="pv" aria-label="Previous">‹</button>
+  <img id="lbImg" alt="">
+  <button class="nx" aria-label="Next">›</button>
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" data-page="contact">
+  <div class="rv">
+    <h2>Let's <em>collaborate</em>.</h2>
+    <p>Open to research collaborations, PhD opportunities and conversations about dynamical systems and mathematical ecology.</p>
+    <div class="socials">
+      <a href="mailto:mar.emon.ju@gmail.com"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>mar.emon.ju@gmail.com</a>
+      <a href="https://www.linkedin.com/in/abdur-rouf-emon" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8.3 18.3V10H5.7v8.3h2.6M7 8.8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m11.3 9.5v-4.5c0-2.4-1.3-3.6-3.1-3.6-1.4 0-2.1.8-2.4 1.3V10h-2.6v8.3h2.6v-4.4c0-.7.3-1.9 1.6-1.9 1.3 0 1.3 1.2 1.3 2v4.3h2.6z"/></svg>LinkedIn</a>
+      <a href="https://eub.edu.bd/faculty/faculty-members/Thjk4AWohtpOJPex2edvUeita" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-7 9.2v4L12 20l7-3.8v-4L12 16l-7-3.8z"/></svg>EUB Faculty Profile</a>
+      <a href="https://www.researchgate.net/profile/Md-Abdur-Emon" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M19.6 0H4.4A4.4 4.4 0 0 0 0 4.4v15.2A4.4 4.4 0 0 0 4.4 24h15.2a4.4 4.4 0 0 0 4.4-4.4V4.4A4.4 4.4 0 0 0 19.6 0zM9.9 18.1c-.6 0-1.1-.3-1.6-.9l-2.4-3.4H5.2v2.8c0 .7.2.8 1 .9v.4H2.6v-.4c.8-.1 1-.2 1-.9V9.8c0-.7-.2-.8-1-.9v-.4h3.7c1.9 0 3 .8 3 2.3 0 1.1-.7 1.9-1.7 2.2l2.3 3.3c.4.6.8.9 1.2 1v.4l-1.2.4zm7.2-6.7c-2 0-2.9-1.3-2.9-3.3 0-2.1 1.2-3.4 3-3.4.6 0 1 .1 1.4.3l.3-.3h.3v1.8h-.4c-.3-.9-.8-1.4-1.6-1.4-1.1 0-1.6.9-1.6 2.8 0 2 .5 2.9 1.6 2.9.6 0 1-.2 1-.7V9.5c0-.5-.2-.6-.8-.6v-.4H21v.4c-.4 0-.6.1-.6.6v1.6c-.7.2-1.9.3-3.3.3zM5.2 9.1v4.2h1c1.3 0 2-.7 2-2.2S7.5 9.1 6.3 9.1z"/></svg>ResearchGate</a>
+    </div>
+    <p style="margin-top:30px;font-size:.88rem">📍 Jahangirnagar University, Savar, Dhaka, Bangladesh</p>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> Md Abdur Rouf Emon · built with x<sub>n+1</sub> = f(x<sub>n</sub>)</footer>
+
+<script>
+/* ---------- Bifurcation diagram (hero background) ---------- */
+const cv = document.getElementById('bif'), ctx = cv.getContext('2d');
+let W, H, col = 0, img, mouseX = null;
+const R0 = 2.8, R1 = 4.0;
+function resize(){
+  const d = Math.min(window.devicePixelRatio || 1, 2);
+  W = cv.width = cv.offsetWidth * d; H = cv.height = cv.offsetHeight * d;
+  col = 0; ctx.clearRect(0,0,W,H);
+}
+function colorFor(t){ // amber -> teal -> violet
+  const a=[245,185,74], b=[94,211,196], c=[141,123,255];
+  const [p,q,s] = t<.5 ? [a,b,t*2] : [b,c,(t-.5)*2];
+  return `rgba(${p.map((v,i)=>Math.round(v+(q[i]-v)*s)).join(',')},0.55)`;
+}
+function drawCols(n){
+  for(let k=0;k<n && col<W;k++,col++){
+    const r = R0 + (R1-R0)*col/W;
+    let x = 0.5;
+    for(let i=0;i<300;i++) x = r*x*(1-x);
+    ctx.fillStyle = colorFor(col/W);
+    for(let i=0;i<220;i++){ x = r*x*(1-x); ctx.fillRect(col, H*0.92 - x*H*0.82, 1.2, 1.2); }
+  }
+  if(col>=W && !img) img = ctx.getImageData(0,0,W,H);
+}
+function frame(){
+  if(col < W) drawCols(Math.ceil(W/180));
+  else if(img){
+    ctx.putImageData(img,0,0);
+    if(mouseX!==null){
+      const d = Math.min(window.devicePixelRatio||1,2), X = mouseX*d;
+      ctx.strokeStyle='rgba(231,235,245,.35)'; ctx.lineWidth=1*d;
+      ctx.beginPath(); ctx.moveTo(X,0); ctx.lineTo(X,H); ctx.stroke();
+      ctx.fillStyle='rgba(231,235,245,.85)'; ctx.font=`${12*d}px JetBrains Mono, monospace`;
+      ctx.fillText('r = '+(R0+(R1-R0)*X/W).toFixed(3), X+8*d, 90*d);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+window.addEventListener('resize', ()=>{ img=null; resize(); });
+cv.parentElement.addEventListener('mousemove', e=>{ const b=cv.getBoundingClientRect(); mouseX=e.clientX-b.left; });
+cv.parentElement.addEventListener('mouseleave', ()=> mouseX=null);
+resize(); frame();
+
+/* ---------- Nav ---------- */
+const nav=document.getElementById('nav'), links=document.getElementById('links'), burger=document.getElementById('burger');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+burger.onclick=()=>{ links.classList.toggle('open'); burger.textContent = links.classList.contains('open')?'✕':'☰'; };
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>{links.classList.remove('open');burger.textContent='☰';});
+
+
+/* =====================================================================
+   EVENTS — নতুন ইভেন্ট বা ছবি যোগ করতে শুধু এই অংশটা এডিট করুন।
+   ছবি: repo-তে "events" নামে ফোল্ডারে আপলোড করুন, তারপর নিচে photos-এ নাম লিখুন।
+   ===================================================================== */
+const EVENTS = [
+  {
+    day: "", month: "",                      // তারিখ জানলে বসান, যেমন: day:"15", month:"NOV 2026"
+    title: "A Session on Outcome-Based Education (OBE): Basic Concepts and Uses",
+    role: "Speaker",
+    org: "European University of Bangladesh",
+    place: "Department of Mathematics",
+    desc: "Conducted a faculty session on Outcome-Based Education, covering traditional vs. OBE approaches, Program Outcomes (PO/PLO), Course Outcomes (CO/CLO), Bloom's taxonomy domains, CLO–PO mapping, assessment alignment, and question design and attainment. Received a crest of appreciation from the department.",
+    photos: ["events/obe-title.jpg", "events/obe-contents.jpg", "events/obe-talk-1.jpg", "events/obe-talk-2.jpg", "events/obe-crest.jpg"]
+  },
+  {
+    day: "", month: "2026",
+    title: "EUB Math Quiz 2026",
+    role: "Organizing Committee Member",
+    org: "European University of Bangladesh",
+    place: "Prize-Giving Ceremony",
+    desc: "Served as a member of the organizing committee of EUB Math Quiz 2026, organized by the Department of Mathematics, from planning and conducting the quiz to the prize-giving ceremony celebrating the winners.",
+    photos: ["events/mathquiz-1.jpg", "events/mathquiz-3.jpg", "events/mathquiz-4.jpg", "events/mathquiz-2.jpg"]
+  },
+  {
+    day: "10", month: "MAR 2020",
+    title: "Satellite Remote Sensing for Investigative Reporting",
+    role: "Participant",
+    org: "Institute of Remote Sensing and GIS, Jahangirnagar University",
+    place: "Dhaka",
+    desc: "Completed a one-day training workshop on using satellite remote sensing for investigative reporting, and received the certificate of participation at the closing session.",
+    photos: ["events/remote-sensing-2.jpg", "events/remote-sensing-1.jpg"]
+  }
+  // নতুন ইভেন্ট যোগ করতে উপরের { ... } ব্লকটা কপি করে কমা দিয়ে এখানে বসান
+];
+
+/* =====================================================================
+   LEADERSHIP & COMMUNITY — ছবি "events" ফোল্ডারে রাখুন।
+   ===================================================================== */
+const LEAD = [
+  {tag:"Founder", kind:"Gangni, Meherpur",
+   title:"Changeteambd",
+   desc:"Founded Changeteambd, a youth-led volunteer initiative in Gangni, Meherpur, running community and educational programs for local children with a team of student volunteers.",
+   photos:["events/changeteam-4.jpg","events/changeteam-3.jpg","events/changeteam-2.jpg","events/changeteam-1.jpg"]},
+  {tag:"Member", kind:"Jahangirnagar University · 2019–2020",
+   title:"Jahangirnagar University Press Club",
+   desc:"Member of the Jahangirnagar University Press Club, serving as University Representative for the Daily Jobabdihi and Desher Gorjon.",
+   photos:["events/ju-pressclub.jpg"]},
+  {tag:"Organizing Secretary", kind:"Jahangirnagar University · 2022–2023",
+   title:"Meherpur District Student Welfare Association, JU",
+   desc:"Served as Organizing Secretary of the association of Jahangirnagar University students from Meherpur District, helping organize its programs including the reception of newly admitted students.",
+   photos:["events/meherpur-dswa.jpg"]},
+  {tag:"Ex-Coordinator", kind:"Gangni, Meherpur · Jashore Region · 2020–2021",
+   title:"The Hunger Project",
+   desc:"Coordinated youth volunteer activities of The Hunger Project in Gangni, Meherpur, working with local community members and fellow volunteers.",
+   photos:["events/hunger-project.jpg"]},
+  {tag:"Volunteer", kind:"Gangni, Meherpur",
+   title:"Social Awareness Human Chain",
+   desc:"Took part in a human chain organized by conscious students of Meherpur District to raise social awareness and demand justice against sexual violence. The program was covered in a local newspaper.",
+   photos:["events/volunteer-humanchain.jpg","events/volunteer-news.jpg"]}
+];
+
+
+
+/* =====================================================================
+   CERTIFICATES — নতুন সার্টিফিকেট যোগ করতে ছবিটা "certificates" ফোল্ডারে
+   আপলোড করুন, তারপর নিচের লিস্টে একটা লাইন যোগ করুন।
+   type: "research" | "award" | "training"
+   ===================================================================== */
+const CERTS = [
+  {img:"certificates/nmc-2024-presenter-award.jpg", type:"research",
+   kind:"Presenter Award · BUET · 6–7 February 2025",
+   title:"3rd National Mathematics Conference 2024",
+   desc:"Received the Presenter Award for the paper “Numerical Investigations of Density-Dependent Discrete Predator–Prey Model” (CP-031), co-authored with Prof. M. Humayun Kabir, at the conference organized by the A F Mujibur Rahman Foundation and Bangladesh Mathematical Society, Department of Mathematics, BUET."},
+  {img:"certificates/iwamma-2024-poster.jpg", type:"research",
+   kind:"Poster Presentation · Jahangirnagar University · 11 December 2024",
+   title:"IWAMMA 2024: Certificate of Appreciation",
+   desc:"Presented a poster entitled “Numerical Investigations of Density-Dependent Discrete Predator–Prey Model” at the International Workshop on Advances in Mathematical Modeling and Analysis, organized by the Department of Mathematics, Jahangirnagar University."},
+  {img:"certificates/iwamma-2024-participation.jpg", type:"training",
+   kind:"Participation · Jahangirnagar University · 10–11 December 2024",
+   title:"International Workshop on Advances in Mathematical Modeling & Analysis",
+   desc:"Participated in IWAMMA 2024, a two-day international workshop on mathematical modeling and analysis hosted by the Department of Mathematics, Jahangirnagar University."},
+  {img:"certificates/steam-olympiad-finalist.jpg", type:"award",
+   kind:"Finalist · National · 6 July 2024",
+   title:"National STEAM Olympiad: Finalist",
+   desc:"Recognized as a Finalist (5th position in Mathematics) in the National STEAM Olympiad quiz for exceptional knowledge of Science, Technology, Engineering, Arts and Mathematics. Organized by iTesseract with the Ministry of Education, Bangladesh."},
+  {img:"certificates/steam-olympiad-final-round.jpg", type:"award",
+   kind:"Final Round · National · 6 July 2024",
+   title:"National STEAM Olympiad: Final Round Quiz",
+   desc:"Awarded a Certificate of Appreciation for outstanding participation in the Final Round Quiz Exam of the National STEAM Olympiad, organized by iTesseract Technologies."},
+  {img:"certificates/higher-study-360-2023.jpg", type:"training",
+   kind:"Participation · Jahangirnagar University · 2023",
+   title:"Higher Study 360° 2023",
+   desc:"Took part in “Higher Study 360° 2023”, a program on higher-study planning and opportunities abroad, organized by the Jahangirnagar University Higher Study Club."},
+  {img:"certificates/atamoya-talent-hunt-2023.jpg", type:"award",
+   kind:"Participation · National · 2023",
+   title:"Atamoya Bangladesh Creative Talent Hunt 2023",
+   desc:"Received a Certificate of Participation for active participation in the Atamoya Bangladesh Creative Talent Hunt 2023, representing Jahangirnagar University. Organized by the ASMOP Organizing Committee."},
+  {img:"certificates/remote-sensing-workshop-2020.jpg", type:"training",
+   kind:"Training · Jahangirnagar University · 10 March 2020",
+   title:"Satellite Remote Sensing for Investigative Reporting",
+   desc:"Successfully completed a training workshop on satellite remote sensing for investigative reporting, organized by the Institute of Remote Sensing and GIS, Jahangirnagar University."}
+];
+
+const certGrid = document.getElementById('certGrid');
+CERTS.forEach((c, i) => {
+  const el = document.createElement('article');
+  el.className = 'cert rv'; el.dataset.type = c.type; el.dataset.i = i;
+  el.innerHTML = `<div class="thumb"><img src="${c.img}" alt="${c.title}" loading="lazy"></div>
+    <div class="info"><div class="k">${c.kind}</div><h4>${c.title}</h4><p>${c.desc}</p><span class="open">View certificate ↗</span></div>`;
+  certGrid.appendChild(el);
+});
+document.getElementById('certFilters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#certFilters button').forEach(x => x.classList.toggle('on', x === b));
+  certGrid.querySelectorAll('.cert').forEach(c => c.classList.toggle('hide', b.dataset.f !== 'all' && c.dataset.type !== b.dataset.f));
+});
+
+const evList = document.getElementById('eventList');
+EVENTS.forEach((e, ei) => {
+  const el = document.createElement('article');
+  el.className = 'ev rv';
+  el.innerHTML = `
+    <div class="ev-top">
+      ${e.day || e.month ? `<div class="ev-date"><b>${e.day || '★'}</b><small>${e.month}</small></div>` : ''}
+      <div>
+        <span class="role">${e.role}</span>
+        <h4>${e.title}</h4>
+        <div class="meta"><b>${e.org}</b>${e.place ? ' · ' + e.place : ''}</div>
+        <p class="desc">${e.desc}</p>
+      </div>
+    </div>
+    <div class="gal">${e.photos.map((p, pi) =>
+      `<div class="ph" data-e="${ei}" data-p="${pi}"><img src="${p}" alt="${e.title} photo ${pi+1}" loading="lazy"></div>`).join('')}
+    </div>`;
+  el.querySelectorAll('.ph img').forEach(img => img.onerror = () => {
+    const box = img.parentElement; box.classList.add('empty'); box.removeAttribute('data-p');
+    box.innerHTML = `<div><span>＋</span>Upload photo as<br>${img.getAttribute('src')}</div>`;
+  });
+  evList.appendChild(el);
+});
+
+const leadGrid = document.getElementById('leadGrid');
+LEAD.forEach((c, i) => {
+  const el = document.createElement('article');
+  el.className = 'cert lead rv'; el.dataset.i = i;
+  el.innerHTML = `<div class="thumb"><img src="${c.photos[0]}" alt="${c.title}" loading="lazy">${c.photos.length > 1 ? `<span class="more">+${c.photos.length - 1} photos</span>` : ''}</div>
+    <div class="info"><span class="tag">${c.tag}</span><div class="k">${c.kind}</div><h4>${c.title}</h4><p>${c.desc}</p><span class="open">View photos ↗</span></div>`;
+  leadGrid.appendChild(el);
+});
+
+/* Lightbox */
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+let cur = [], caps = [], idx = 0;
+function show(){ lbImg.src = cur[idx]; lbCap.textContent = (caps[idx] ? caps[idx] + '  ·  ' : '') + (idx+1) + ' / ' + cur.length; }
+certGrid.addEventListener('click', ev => {
+  const c = ev.target.closest('.cert'); if(!c) return;
+  const vis = [...certGrid.querySelectorAll('.cert:not(.hide)')];
+  cur = vis.map(v => CERTS[v.dataset.i].img); caps = vis.map(v => CERTS[v.dataset.i].title);
+  idx = vis.indexOf(c); show(); lb.classList.add('open');
+});
+leadGrid.addEventListener('click', ev => {
+  const c = ev.target.closest('.lead'); if(!c) return;
+  const L = LEAD[c.dataset.i]; cur = L.photos; caps = L.photos.map(() => L.title); idx = 0; show(); lb.classList.add('open');
+});
+evList.addEventListener('click', ev => {
+  const ph = ev.target.closest('.ph'); if(!ph || ph.dataset.p === undefined) return;
+  cur = [...ph.parentElement.querySelectorAll('.ph[data-p] img')].map(i => i.src); caps = [];
+  idx = [...ph.parentElement.querySelectorAll('.ph[data-p]')].indexOf(ph);
+  show(); lb.classList.add('open');
+});
+lb.querySelector('.x').onclick = () => lb.classList.remove('open');
+lb.querySelector('.pv').onclick = e => { e.stopPropagation(); idx = (idx-1+cur.length)%cur.length; show(); };
+lb.querySelector('.nx').onclick = e => { e.stopPropagation(); idx = (idx+1)%cur.length; show(); };
+lb.onclick = e => { if(e.target === lb) lb.classList.remove('open'); };
+document.addEventListener('keydown', e => {
+  if(!lb.classList.contains('open')) return;
+  if(e.key==='Escape') lb.classList.remove('open');
+  if(e.key==='ArrowRight') lb.querySelector('.nx').click();
+  if(e.key==='ArrowLeft') lb.querySelector('.pv').click();
+});
+
+/* ---------- Reveal + counters ---------- */
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  const n = e.target.querySelector('[data-count]');
+  if(n){
+    const end=+n.dataset.count, dec=+(n.dataset.dec||0), t0=performance.now();
+    (function tick(t){ const p=Math.min((t-t0)/1400,1), v=end*(1-Math.pow(1-p,3));
+      n.textContent=v.toFixed(dec); if(p<1) requestAnimationFrame(tick); })(t0);
+  }
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{ el.style.transitionDelay=(i%4)*80+'ms'; io.observe(el); });
+document.getElementById('y').textContent=new Date().getFullYear();
+
+/* ---------- Page router: প্রতিটা মেনু আলাদা পেজের মতো ---------- */
+const PAGES = ['home','publications','experience','skills','awards','events','leadership','certificates','contact'];
+function route(){
+  let p = (location.hash || '#home').slice(1);
+  if(p === 'about') p = 'home';
+  if(!PAGES.includes(p)) p = 'home';
+  document.querySelectorAll('[data-page]').forEach(el => {
+    const on = el.dataset.page === p;
+    el.classList.toggle('show', on);
+    if(on){ el.classList.remove('page-in'); void el.offsetWidth; el.classList.add('page-in');
+            el.querySelectorAll('.rv').forEach(r => r.classList.add('in')); }
+  });
+  document.querySelectorAll('.links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + p));
+  document.title = (p === 'home' ? '' : p.charAt(0).toUpperCase() + p.slice(1) + ' — ') + 'Md Abdur Rouf Emon';
+  window.scrollTo(0, 0);
+  if(p === 'home'){ img = null; resize(); }
+  nav.classList.toggle('scrolled', p !== 'home' || scrollY > 40);
+}
+window.addEventListener('hashchange', route);
+window.addEventListener('scroll', () => { if((location.hash||'#home') !== '#home' && location.hash !== '') nav.classList.add('scrolled'); });
+route();
+</script>
+</body>
+</html>
